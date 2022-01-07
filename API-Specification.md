@@ -43,7 +43,7 @@ Ping the `model-service` and verify that it is responding to post requests.
 ```
 
 
-### `POST test/production/predict`
+### `POST test/predict`
 This endpoint will perform the prediction using a pre-trained model that was included with our data set.
 
 #### Request:
