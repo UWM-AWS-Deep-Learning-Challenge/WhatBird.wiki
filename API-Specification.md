@@ -11,17 +11,58 @@ Additionally, expect that this will update over time!  This is just a first pass
 ## Production Endpoints
 
 ### `POST /production/predict`
-Perform a prediction using the model service. 
+Perform a prediction using the model service.  Invalid file names should error out with a 5xx error code. 
 #### Request:
 ```json
 {
-    'fileToPredict':'<FILENAME>'
+    "fileToPredict":"<FILENAME>"
 }
 ``` 
 #### Response: 
 ```json
 {
-    'preduction':'<PREDICTION>'
+    "prediction":"<PREDICTION>"
+}
+```
+
+### `POST /production/get_valid_files`
+Return a list of 10 random valid file objects to the `client_service`. Eventually:  return some images with this as well. 
+
+#### Request:
+```json
+{
+}
+``` 
+#### Response: 
+```json
+{
+    "validFiles":
+        {
+            "0":{
+                    "fileName":"<FILENAME>",
+                    "species":"<SPECIESNAME>"
+                },
+            "1":{
+                    "fileName":"<FILENAME>",
+                    "species":"<SPECIESNAME>"
+                },
+            "2":{
+                    "fileName":"<FILENAME>",
+                    "species":"<SPECIESNAME>"
+                },
+            "3":{
+                    "fileName":"<FILENAME>",
+                    "species":"<SPECIESNAME>"
+                },
+            "4":{
+                    "fileName":"<FILENAME>",
+                    "species":"<SPECIESNAME>"
+                },
+            "5":{
+                    "fileName":"<FILENAME>",
+                    "species":"<SPECIESNAME>"
+                }
+        }
 }
 ```
 
@@ -33,13 +74,13 @@ Ping the `model-service` and verify that it is responding to post requests.
 #### Request:
 ```json
 {
-    'ping':'ping'
+    "ping":"ping"
 }
 ```
 #### Response: 
 ```json
 {
-    'ping':'pong'
+    "pong":"pong"
 }
 ```
 
@@ -50,13 +91,13 @@ This endpoint will perform the prediction using a pre-trained model that was inc
 #### Request:
 ```json
 {
-    'fileToPredict':'<FILENAME>'
+    "fileToPredict":"<FILENAME>"
 }
 ```
 #### Response: 
 ```json
 {
-    'prediction':'<PREDICTION>'
+    "prediction":"<PREDICTION>"
 }
 ```
  
