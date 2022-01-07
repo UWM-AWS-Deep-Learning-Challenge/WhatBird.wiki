@@ -26,7 +26,7 @@ Perform a prediction using the model service.  Invalid file names should error o
 ```
 
 ### `POST /production/get_valid_files`
-Return a list of 10 random valid file objects to the `client_service`. Eventually:  return some images with this as well. 
+Return a list of 5 random valid file objects to the `client_service`. Eventually:  return some images with this as well. 
 
 #### Request:
 ```json
@@ -58,10 +58,6 @@ Return a list of 10 random valid file objects to the `client_service`. Eventuall
                     "fileName":"<FILENAME>",
                     "species":"<SPECIESNAME>"
                 },
-            "5":{
-                    "fileName":"<FILENAME>",
-                    "species":"<SPECIESNAME>"
-                }
         }
 }
 ```
@@ -86,7 +82,7 @@ Ping the `model-service` and verify that it is responding to post requests.
 
 
 ### `POST test/predict`
-This endpoint will perform the prediction using a pre-trained model that was included with our data set.
+This endpoint will return an arbitrary prediction. Eventually return an arbitrary image. 
 
 #### Request:
 ```json
@@ -97,7 +93,44 @@ This endpoint will perform the prediction using a pre-trained model that was inc
 #### Response: 
 ```json
 {
-    "prediction":"<PREDICTION>"
+    "prediction":"(arbitrary prediction)"
+}
+```
+
+### `POST /test/get_valid_files`
+Return a list of 5 predefined file objects.  Eventually return a images as well. 
+
+#### Request:
+```json
+{
+}
+``` 
+#### Response: 
+```json
+{
+    "validFiles":
+        {
+            "0":{
+                    "fileName":"<FILENAME>",
+                    "species":"<SPECIESNAME>"
+                },
+            "1":{
+                    "fileName":"<FILENAME>",
+                    "species":"<SPECIESNAME>"
+                },
+            "2":{
+                    "fileName":"<FILENAME>",
+                    "species":"<SPECIESNAME>"
+                },
+            "3":{
+                    "fileName":"<FILENAME>",
+                    "species":"<SPECIESNAME>"
+                },
+            "4":{
+                    "fileName":"<FILENAME>",
+                    "species":"<SPECIESNAME>"
+                },
+        }
 }
 ```
  
