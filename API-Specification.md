@@ -64,7 +64,7 @@ Return a list of 5 random valid file objects to the `client_service`. Eventually
 
 ## Test Endpoints
 
-### `POST test/ping`
+### `POST /test/ping`
 Ping the `model-service` and verify that it is responding to post requests. 
 
 #### Request:
@@ -81,7 +81,7 @@ Ping the `model-service` and verify that it is responding to post requests.
 ```
 
 
-### `POST test/predict`
+### `POST /test/predict`
 This endpoint will return an arbitrary prediction. Eventually return an arbitrary image. 
 
 #### Request:
