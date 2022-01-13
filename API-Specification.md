@@ -26,12 +26,14 @@ Perform a prediction using the model service.  Invalid file names should error o
 ```
 
 ### `POST /production/get_valid_files`
-Return a list of 5 random valid file objects to the `client_service`. Eventually:  return some images with this as well. 
+Return a list of n random valid file objects to the `client_service`. Eventually:  return some images with this as well. 
+
+Model-Service:  Index the entire list of files in the `data/test` dir.  Grab n random file paths, send them back. 
 
 #### Request:
 ```json
 {
-    "numberOfFiles" = <NUMBER_OF_FILES_TO_REQUEST>
+    "numberOfFiles" = "<NUMBER_OF_FILES_TO_REQUEST>"
 }
 ``` 
 #### Response: 
