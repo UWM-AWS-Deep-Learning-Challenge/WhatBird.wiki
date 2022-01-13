@@ -13,7 +13,7 @@ Additionally, expect that this will update over time!  This is just a first pass
 ### `POST /production/predict`
 Perform a prediction using the model service.  
 
-Invalid file names should error out with a 5xx error code.  File paths should point to a bird picture in the `data/test` directory. 
+Invalid file names should error out with a 5xx error code.  File paths should point to a bird picture in the `data/valid` directory. 
 
 The model service will return the three classes with the highest confidence value. 
 #### Request:
@@ -25,35 +25,35 @@ The model service will return the three classes with the highest confidence valu
 #### Response: 
 ```json
 {
-    results : {
-        0 : {
-            species : <SPECIES_NAMES>,
-            confidence : <CONFIDENCE>, 
+    "results" : {
+        "0" : {
+            "species" : <SPECIES_NAMES>,
+            "confidence" : <CONFIDENCE>, 
         },
-        1 : {
-            species : <SPECIES_NAMES>,
-            confidence : <CONFIDENCE>, 
+        "1" : {
+            "species" : <SPECIES_NAMES>,
+            "confidence" : <CONFIDENCE>, 
         },
-        2: {
-            species : <SPECIES_NAMES>,
-            confidence : <CONFIDENCE>, 
+        "2": {
+            "species" : <SPECIES_NAMES>,
+            "confidence" : <CONFIDENCE>, 
         },
     }
 }
 
 {
-    results : {
-        0 : {
-            species : "CARDINAL",
-            confidence : "99", 
+    "results" : {
+        "0" : {
+            "species" : "CARDINAL",
+            "confidence" : "99", 
         },
-        0 : {
-            species : "AMERICAN COOT",
-            confidence : "01", 
+        "0" : {
+            "species" : "AMERICAN COOT",
+            "confidence" : "01", 
         },
-        0 : {
-            species : "EMPEROR PENGUIN",
-            confidence : "01", 
+        "0" : {
+            "species" : "EMPEROR PENGUIN",
+            "confidence" : "01", 
         },
     }
 }
@@ -62,7 +62,7 @@ The model service will return the three classes with the highest confidence valu
 ### `POST /production/get_valid_files`
 Return a list of n random valid file objects to the `client_service`. Eventually:  return some images with this as well. 
 
-Model-Service:  Index the entire list of files in the `data/test` dir.  Grab n random file paths, send them back. 
+Model-Service:  Index the entire list of files in the `data/valid` dir.  Grab n random file paths, send them back.  You can either scan the image dirs directly or use `data/valid_birds.csv`.
 
 #### Request:
 ```json
@@ -131,18 +131,18 @@ This endpoint will return an arbitrary prediction. Eventually return an arbitrar
 #### Response: 
 ```json
 {
-    results : {
-        0 : {
-            species : "CARDINAL",
-            confidence : "99", 
+    "results" : {
+        "0" : {
+            "species" : "CARDINAL",
+            "confidence" : "99", 
         },
-        0 : {
-            species : "AMERICAN COOT",
-            confidence : "01", 
+        "0" : {
+            "species" : "AMERICAN COOT",
+            "confidence" : "01", 
         },
-        0 : {
-            species : "EMPEROR PENGUIN",
-            confidence : "01", 
+        "0" : {
+            "species" : "EMPEROR PENGUIN",
+            "confidence" : "01", 
         },
     }
 }
