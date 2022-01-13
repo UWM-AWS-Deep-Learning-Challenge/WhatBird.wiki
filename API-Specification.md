@@ -31,6 +31,7 @@ Return a list of 5 random valid file objects to the `client_service`. Eventually
 #### Request:
 ```json
 {
+    "numberOfFiles" = <NUMBER_OF_FILES_TO_REQUEST>
 }
 ``` 
 #### Response: 
