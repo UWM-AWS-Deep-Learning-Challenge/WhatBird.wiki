@@ -36,31 +36,32 @@ Return a list of 5 random valid file objects to the `client_service`. Eventually
 #### Response: 
 ```json
 {
-    "validFiles":
-        {
-            "0":{
-                    "fileName":"<FILENAME>",
-                    "species":"<SPECIESNAME>"
-                },
-            "1":{
-                    "fileName":"<FILENAME>",
-                    "species":"<SPECIESNAME>"
-                },
-            "2":{
-                    "fileName":"<FILENAME>",
-                    "species":"<SPECIESNAME>"
-                },
-            "3":{
-                    "fileName":"<FILENAME>",
-                    "species":"<SPECIESNAME>"
-                },
-            "4":{
-                    "fileName":"<FILENAME>",
-                    "species":"<SPECIESNAME>"
-                },
-        }
+    "0" : {
+        "path":"<PATH>"
+    },
+    "1" : {
+        "path":"<PATH>"
+    },
+    "2" : {
+        "path":"<PATH>"
+    },
+    "3" : {
+        "path":"<PATH>"
+    },
+    "4" : {
+        "path":"<PATH>"
+    },
+    "n" : {
+        "path":"<PATH>"
+    }
+
 }
 ```
+```
+{}
+
+```
+
 
 ## Test Endpoints
 
@@ -98,39 +99,32 @@ This endpoint will return an arbitrary prediction. Eventually return an arbitrar
 ```
 
 ### `POST /test/get_valid_files`
-Return a list of 5 predefined file objects.  Eventually return a images as well. 
+Return a list of 5 predefined file objects.
 
 #### Request:
 ```json
 {
+    "numberOfFiles" : "<NUMBER_OF_FILES>"
 }
 ``` 
 #### Response: 
 ```json
 {
-    "validFiles":
-        {
-            "0":{
-                    "fileName":"<FILENAME>",
-                    "species":"<SPECIESNAME>"
-                },
-            "1":{
-                    "fileName":"<FILENAME>",
-                    "species":"<SPECIESNAME>"
-                },
-            "2":{
-                    "fileName":"<FILENAME>",
-                    "species":"<SPECIESNAME>"
-                },
-            "3":{
-                    "fileName":"<FILENAME>",
-                    "species":"<SPECIESNAME>"
-                },
-            "4":{
-                    "fileName":"<FILENAME>",
-                    "species":"<SPECIESNAME>"
-                },
-        }
+    "0" : {
+        "path":"<PATH>"
+    },
+    "1" : {
+        "path":"<PATH>"
+    },
+    "2" : {
+        "path":"<PATH>"
+    },
+    "3" : {
+        "path":"<PATH>"
+    },
+    "4" : {
+        "path":"<PATH>"
+    },
 }
 ```
  
