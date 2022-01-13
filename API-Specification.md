@@ -27,16 +27,16 @@ The model service will return the three classes with the highest confidence valu
 {
     "results" : {
         "0" : {
-            "species" : <SPECIES_NAMES>,
-            "confidence" : <CONFIDENCE>, 
+            "species" : "<SPECIES_NAMES>",
+            "confidence" : "<CONFIDENCE>", 
         },
         "1" : {
-            "species" : <SPECIES_NAMES>,
-            "confidence" : <CONFIDENCE>, 
+            "species" : "<SPECIES_NAMES>",
+            "confidence" : "<CONFIDENCE>", 
         },
         "2": {
-            "species" : <SPECIES_NAMES>,
-            "confidence" : <CONFIDENCE>, 
+            "species" : "<SPECIES_NAMES>",
+            "confidence" : "<CONFIDENCE>", 
         },
     }
 }
