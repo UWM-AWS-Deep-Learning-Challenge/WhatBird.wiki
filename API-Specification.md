@@ -11,17 +11,51 @@ Additionally, expect that this will update over time!  This is just a first pass
 ## Production Endpoints
 
 ### `POST /production/predict`
-Perform a prediction using the model service.  Invalid file names should error out with a 5xx error code. 
+Perform a prediction using the model service.  
+
+Invalid file names should error out with a 5xx error code.  File paths should point to a bird picture in the `data/test` directory. 
+
+The model service will return the three classes with the highest confidence value. 
 #### Request:
 ```json
 {
-    "fileToPredict":"<FILENAME>"
+    "fileToPredict":"<FILEPATH>"
 }
 ``` 
 #### Response: 
 ```json
 {
-    "prediction":"<PREDICTION>"
+    results : {
+        0 : {
+            species : <SPECIES_NAMES>,
+            confidence : <CONFIDENCE>, 
+        },
+        1 : {
+            species : <SPECIES_NAMES>,
+            confidence : <CONFIDENCE>, 
+        },
+        2: {
+            species : <SPECIES_NAMES>,
+            confidence : <CONFIDENCE>, 
+        },
+    }
+}
+
+{
+    results : {
+        0 : {
+            species : "CARDINAL",
+            confidence : "99", 
+        },
+        0 : {
+            species : "AMERICAN COOT",
+            confidence : "01", 
+        },
+        0 : {
+            species : "EMPEROR PENGUIN",
+            confidence : "01", 
+        },
+    }
 }
 ```
 
@@ -33,7 +67,7 @@ Model-Service:  Index the entire list of files in the `data/test` dir.  Grab n r
 #### Request:
 ```json
 {
-    "numberOfFiles" = "<NUMBER_OF_FILES_TO_REQUEST>"
+    "numberOfFiles" : "<NUMBER_OF_FILES_TO_REQUEST>"
 }
 ``` 
 #### Response: 
@@ -91,13 +125,26 @@ This endpoint will return an arbitrary prediction. Eventually return an arbitrar
 #### Request:
 ```json
 {
-    "fileToPredict":"<FILENAME>"
+    "fileToPredict":"<FILEPATH>"
 }
 ```
 #### Response: 
 ```json
 {
-    "prediction":"(arbitrary prediction)"
+    results : {
+        0 : {
+            species : "CARDINAL",
+            confidence : "99", 
+        },
+        0 : {
+            species : "AMERICAN COOT",
+            confidence : "01", 
+        },
+        0 : {
+            species : "EMPEROR PENGUIN",
+            confidence : "01", 
+        },
+    }
 }
 ```
 
