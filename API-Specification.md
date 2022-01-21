@@ -28,15 +28,19 @@ The model service will return the three classes with the highest confidence valu
     "results" : {
         "0" : {
             "species" : "<SPECIES_NAMES>",
-            "confidence" : "<CONFIDENCE>", 
+            "confidence" : "<CONFIDENCE>",
+            "filePath" : "PATH"
+ 
         },
         "1" : {
             "species" : "<SPECIES_NAMES>",
-            "confidence" : "<CONFIDENCE>", 
+            "confidence" : "<CONFIDENCE>",
+            "filePath" : <PATH> 
         },
         "2": {
             "species" : "<SPECIES_NAMES>",
             "confidence" : "<CONFIDENCE>", 
+            "filePath" : "PATH"
         },
     }
 }
@@ -134,15 +138,18 @@ This endpoint will return an arbitrary prediction. Eventually return an arbitrar
     "results" : {
         "0" : {
             "species" : "CARDINAL",
-            "confidence" : "99", 
+            "confidence" : "99",
+            "filePath"  : <PATH> 
         },
         "0" : {
             "species" : "AMERICAN COOT",
             "confidence" : "01", 
+            "filePath" : <PATH>
         },
         "0" : {
             "species" : "EMPEROR PENGUIN",
             "confidence" : "01", 
+            "filePath" : <PATH>
         },
     }
 }
